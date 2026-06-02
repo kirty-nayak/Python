@@ -1,0 +1,17 @@
+matrix1 = [[10, 21],
+           [32, 43]]
+
+matrix2 = [[54, 65],
+           [76, 87]]
+
+result = [[0, 0],
+          [0, 0]]
+
+for i in range(2):
+    for j in range(2):
+        result[i][j] = matrix1[i][j] + matrix2[i][j]
+
+print("Result Matrix:")
+
+for row in result:
+    print(row)

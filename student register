@@ -1,0 +1,71 @@
+def display_menu():
+    print("\n--- Student Record System ---")
+    print("1. Add Student")
+    print("2. View All Students")
+    print("3. Search Student by ID")
+    print("4. Delete Student")
+    print("5. Exit")
+
+
+student_records = {}
+
+while True:
+    display_menu()
+    choice = input("\nEnter your choice (1-5): ").strip()
+
+    # 1. ADD STUDENT
+    if choice == '1':
+        student_id = input("Enter Unique Student ID: ").strip()
+        if student_id in student_records:
+            print("Error: A student with this ID already exists!")
+            continue
+            
+        name = input("Enter Student Name: ").strip()
+        age =int( input("Enter Student Age: ").strip())
+        grades = float(input("Enter grade :"))
+        
+        student_records[student_id] = {
+            "Name": name,
+            "Roll Number" : student_id,
+            "Age": age,
+            "Grades": grades
+        }
+        print(f"Student '{name}' added successfully!")
+
+    # 2. VIEW ALL STUDENTS
+    elif choice == '2':
+        if not student_records:
+            print("No records found.")
+        else:
+            print("\n--- All Student Records ---")
+            for record_id, details in student_records.items():
+                print(student_records[record_id])
+    # 3. SEARCH STUDENT
+    elif choice == '3':
+        student_id = input("Enter Student ID to search: ").strip()
+        if student_id in student_records:
+            student = student_records[student_id]
+            print(f"\nStudent Found:")
+            print(f"ID: {student_id}")
+            print(f"Name: {student['Name']}")
+            print(f"Age: {student['Age']}")
+            print(f"Grades: {student['Grades']}")
+        else:
+            print("Student ID not found.")
+
+    # 4. DELETE STUDENT
+    elif choice == '4':
+        student_id = input("Enter Student ID to delete: ").strip()
+        if student_id in student_records:
+            deleted_student = student_records.pop(student_id)
+            print(f"Removed student: {deleted_student['Name']}")
+        else:
+            print("Student ID not found.")
+
+    # 5. EXIT
+    elif choice == '5':
+        print("Exiting Student Record System. Goodbye!")
+        break
+        
+    else:
+        print("Invalid choice! Please enter a number between 1 and 6.")

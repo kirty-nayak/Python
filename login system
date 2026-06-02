@@ -1,0 +1,15 @@
+username = "admin"
+password = "python123"
+
+u = input("Username: ")
+p = input("Password: ")
+
+if u == username and p == password:
+    print("Login Successful")
+else:
+    print("Invalid Credentials")
+
+
+
+
+
